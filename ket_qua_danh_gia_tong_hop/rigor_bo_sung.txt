@@ -1,0 +1,33 @@
+================================================================
+A. PHÂN TÍCH DIỆN TÍCH (chỉ ảnh GT > 0)
+================================================================
+
+Baseline V3:
+  R² (GT vs pred)         : 0.8930
+  Bias có dấu (TB pred-GT): -166.2 ha  (UNDER-predict)
+  % ảnh bị over-predict    : 45.5%
+  Bland-Altman 95%        : [-1895.1, +1562.7] ha
+
+U-Net:
+  R² (GT vs pred)         : 0.9439
+  Bias có dấu (TB pred-GT): +273.1 ha  (OVER-predict)
+  % ảnh bị over-predict    : 67.0%
+  Bland-Altman 95%        : [-882.6, +1428.7] ha
+
+UPerNet:
+  R² (GT vs pred)         : 0.9888
+  Bias có dấu (TB pred-GT): +18.2 ha  (OVER-predict)
+  % ảnh bị over-predict    : 36.4%
+  Bland-Altman 95%        : [-550.6, +587.0] ha
+
+Wilcoxon |sai số diện tích| U-Net vs UPerNet:
+  stat=1696.0, p-value=0.2756 -> KHÔNG đủ bằng chứng khác biệt (p>=0.05)
+
+================================================================
+B. SEGMENTATION (IoU từng ảnh, chỉ ảnh GT > 0)
+================================================================
+
+Số ảnh ghép cặp được: 88
+  Wilcoxon V3 vs U-Net: p=0.0000 -> U-Net cao hơn (có ý nghĩa)
+  Wilcoxon V3 vs UPerNet: p=0.0000 -> UPerNet cao hơn (có ý nghĩa)
+  Cohen's d (U-Net - UPerNet, paired): 0.241 (nhỏ)

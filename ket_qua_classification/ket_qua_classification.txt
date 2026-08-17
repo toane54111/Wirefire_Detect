@@ -1,0 +1,25 @@
+CLASSIFICATION CẤP ẢNH (CÓ/KHÔNG CHÁY) - 3 MODEL
+==================================================
+
+Tổng patch test : 156  (có cháy 65, không cháy 91)
+Ngưỡng diện tích: 1.0%
+
+Model           Accuracy  Precision   Recall       F1
+------------------------------------------------------
+Baseline V3       85.26%     75.00%   96.92%   84.56%
+U-Net             92.95%     85.53%  100.00%   92.20%
+UPerNet           98.72%    100.00%   96.92%   98.44%
+
+Confusion matrix (GT hàng, Pred cột; 0=KhongChay, 1=Chay):
+
+Baseline V3:
+  GT=KhongChay :   70    21
+  GT=Chay      :    2    63
+
+U-Net:
+  GT=KhongChay :   80    11
+  GT=Chay      :    0    65
+
+UPerNet:
+  GT=KhongChay :   91     0
+  GT=Chay      :    2    63

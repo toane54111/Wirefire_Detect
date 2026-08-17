@@ -1,0 +1,12 @@
+KẾT QUẢ UPERNET v2 TRÊN TEST SET
+========================================
+Best epoch    : 27
+Test Loss     : 0.2024
+Test Dice     : 0.8481
+Test IoU      : 0.7771
+Số tham số    : 37.31M
+Tổng thời gian: 139.7 phút
+
+So với v1:
+  Test Dice: 0.8619 -> 0.8481 (-1.38 điểm)
+  Test IoU : 0.7873 -> 0.7771 (-1.02 điểm)

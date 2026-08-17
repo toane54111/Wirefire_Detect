@@ -1,0 +1,11 @@
+{
+  "in_channels": 12,
+  "num_classes": 1,
+  "patch_size": 256,
+  "batch_size": 4,
+  "epochs": 40,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "optimizer": "Adam",
+  "loss": "BCE + Dice"
+}

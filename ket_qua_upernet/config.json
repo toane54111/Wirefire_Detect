@@ -1,0 +1,14 @@
+{
+  "arch": "upernet",
+  "encoder_name": "resnet50",
+  "encoder_weights": null,
+  "in_channels": 12,
+  "classes": 1,
+  "patch_size": 256,
+  "batch_size": 4,
+  "epochs": 30,
+  "lr": 0.001,
+  "weight_decay": 1e-05,
+  "optimizer": "Adam",
+  "loss": "BCE + Dice"
+}

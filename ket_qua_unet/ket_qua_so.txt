@@ -1,0 +1,8 @@
+KẾT QUẢ U-NET TRÊN TEST SET
+========================================
+Best epoch    : 39
+Test Loss     : 0.1919
+Test Dice     : 0.8511
+Test IoU      : 0.7789
+Số tham số    : 31.04M
+Tổng thời gian: 101.8 phút

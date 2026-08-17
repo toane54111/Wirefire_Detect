@@ -1,0 +1,8 @@
+KẾT QUẢ BASELINE TRUYỀN THỐNG
+========================================
+Số mẫu test: 99
+IoU      : 0.1475 ± 0.1752
+Dice     : 0.2223 ± 0.2300
+Precision: 0.1512
+Recall   : 0.8906
+F1-score : 0.2585

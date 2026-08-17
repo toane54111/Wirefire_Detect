@@ -1,0 +1,25 @@
+ĐÁNH GIÁ TỔNG HỢP 3 MODEL TRÊN TOÀN ẢNH (full-image)
+============================================================
+
+Số ảnh test: 99 | Số ảnh có GT>0: 88
+
+BẢNG 1 - PIXEL-LEVEL (toàn bộ test):
+Model       Precision   Recall       F1   IoU(px)
+V3             0.8254   0.7566   0.7895    0.6522
+U-Net          0.8116   0.9525   0.8764    0.7800
+UPerNet        0.9049   0.9164   0.9106    0.8359
+
+BẢNG 2 - PER-IMAGE (chỉ ảnh GT>0):
+V3         IoU=0.5421±0.258 CI95=[0.488,0.595] Dice=0.6610±0.255
+U-Net      IoU=0.6800±0.252 CI95=[0.627,0.732] Dice=0.7768±0.221
+UPerNet    IoU=0.6366±0.303 CI95=[0.574,0.699] Dice=0.7243±0.293
+
+Wilcoxon U-Net vs UPerNet: p=0.0121 -> KHÁC BIỆT có ý nghĩa (p<0.05)
+
+BẢNG 3 - Dice theo mức độ cháy:
+Mức độ                    V3     U-Net   UPerNet   #ảnh
+Rat it (<1%)           0.347     0.546     0.346     16
+It (1-10%)             0.674     0.780     0.733     43
+Vua (10-30%)           0.813     0.893     0.918     23
+Nhieu (30-50%)         0.821     0.918     0.925      5
+Rat nhieu (>50%)       0.826     0.970     0.969      1

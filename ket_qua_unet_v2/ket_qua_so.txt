@@ -1,0 +1,12 @@
+KẾT QUẢ U-NET v2 TRÊN TEST SET
+========================================
+Best epoch    : 32
+Test Loss     : 0.1864
+Test Dice     : 0.8898
+Test IoU      : 0.8177
+Số tham số    : 31.04M
+Tổng thời gian: 172.5 phút
+
+So với v1:
+  Test Dice: 0.8511 -> 0.8898 (+3.87 điểm)
+  Test IoU : 0.7789 -> 0.8177 (+3.88 điểm)

@@ -1,0 +1,4 @@
+Model,Accuracy(%),Precision(%),Recall(%),F1(%)
+Baseline V3,85.26,75.00,96.92,84.56
+U-Net,92.95,85.53,100.00,92.20
+UPerNet,98.72,100.00,96.92,98.44

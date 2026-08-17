@@ -1,0 +1,23 @@
+# Virtual environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Dataset (qua lon de push len GitHub - tai tu HuggingFace: links-ads/wildfires-cems)
+wildfires-cems/
+
+# Anh ve tinh & model weights (vuot gioi han 100MB cua GitHub)
+*.tif
+*.pt
+*.pth
+
+# Credentials - KHONG BAO GIO commit
+kaggle.json
+
+# Misc
+tempCodeRunnerFile.python
+*.zip
+*.rar

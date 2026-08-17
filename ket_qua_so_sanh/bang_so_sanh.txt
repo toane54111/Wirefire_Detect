@@ -1,0 +1,8 @@
+SO SÁNH 3 PHƯƠNG PHÁP - IoU/Dice trung bình theo ảnh
+==================================================
+Số ảnh GT>0: 88
+
+Model         IoU       Dice      
+Baseline V3   0.5421    0.6610    
+U-Net         0.6800    0.7768    
+UPerNet       0.6366    0.7243    

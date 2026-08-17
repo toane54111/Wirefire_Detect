@@ -1,0 +1,8 @@
+KẾT QUẢ SEGFORMER TRÊN TEST SET
+========================================
+Best epoch    : 12
+Test Loss     : 0.2203
+Test Dice     : 0.7804
+Test IoU      : 0.6994
+Số tham số    : 44.63M
+Tổng thời gian: 94.3 phút
