@@ -1,16 +1,5 @@
 # Phát hiện cháy rừng trên ảnh vệ tinh Sentinel-2 đa phổ
 
-> **Wildfire Detection on Sentinel-2 Multispectral Satellite Imagery**
->
-> Đồ án cuối kỳ môn **Xử lý ảnh số** — Nhóm 11
->
-> | Họ tên | MSSV |
-> |---|---|
-> | Trần Quang Toản | 23110158 |
-> | Trần Văn Tưởng | 23110170 |
->
-> Giảng viên hướng dẫn: ThS. Võ Lê Phúc Hậu
-
 ## Mục lục
 
 1. [Giới thiệu đề tài](#1-giới-thiệu-đề-tài)
