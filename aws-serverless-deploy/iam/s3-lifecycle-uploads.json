@@ -1,0 +1,14 @@
+{
+  "Rules": [
+    {
+      "ID": "ExpireRawUploadsAfter7Days",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "uploads/"
+      },
+      "Expiration": {
+        "Days": 7
+      }
+    }
+  ]
+}

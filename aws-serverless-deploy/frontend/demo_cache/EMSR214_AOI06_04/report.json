@@ -1,0 +1,400 @@
+{
+  "filename": "EMSR214_AOI06_04_S2L2A.tif",
+  "model_mode": "all",
+  "primary_model": "unet",
+  "alert_threshold_ha": 10.0,
+  "alert_triggered": false,
+  "primary_area_ha": 7.2995,
+  "primary_area_km2": 0.072995,
+  "primary_cluster_count": 2,
+  "total_processing_ms": 22718.6,
+  "metadata": {
+    "width": 1137,
+    "height": 1184,
+    "bands": 12,
+    "pixel_area_m2": 98.91,
+    "crs": "EPSG:4326",
+    "center_lat": 43.28709,
+    "center_lon": 6.64551,
+    "bounds_wgs84": [
+      6.57755,
+      43.2324,
+      6.71346,
+      43.34177
+    ],
+    "google_maps_url": "https://www.google.com/maps?q=43.28709,6.64551&t=k&z=12"
+  },
+  "models": {
+    "v3": {
+      "n_pixels": 31335,
+      "area_m2": 3099326.1,
+      "area_ha": 309.9326,
+      "area_km2": 3.099326,
+      "area_formatted": "3.10 km²",
+      "cluster_count": 19,
+      "largest_cluster_ha": 153.1513,
+      "inference_ms": 36.6,
+      "clusters": [
+        {
+          "n_pixels": 15484,
+          "area_m2": 1531513.17,
+          "area_ha": 153.1513,
+          "bbox": [
+            426,
+            328,
+            356,
+            190
+          ],
+          "centroid": [
+            598.29,
+            405.71
+          ],
+          "id": 1
+        },
+        {
+          "n_pixels": 7274,
+          "area_m2": 719466.99,
+          "area_ha": 71.9467,
+          "bbox": [
+            764,
+            153,
+            107,
+            134
+          ],
+          "centroid": [
+            815.44,
+            204.2
+          ],
+          "id": 2
+        },
+        {
+          "n_pixels": 457,
+          "area_m2": 45201.6,
+          "area_ha": 4.5202,
+          "bbox": [
+            42,
+            908,
+            25,
+            30
+          ],
+          "centroid": [
+            53.42,
+            923.01
+          ],
+          "id": 3
+        },
+        {
+          "n_pixels": 390,
+          "area_m2": 38574.67,
+          "area_ha": 3.8575,
+          "bbox": [
+            764,
+            506,
+            43,
+            23
+          ],
+          "centroid": [
+            785.78,
+            518.08
+          ],
+          "id": 4
+        },
+        {
+          "n_pixels": 315,
+          "area_m2": 31156.46,
+          "area_ha": 3.1156,
+          "bbox": [
+            515,
+            736,
+            20,
+            31
+          ],
+          "centroid": [
+            524.32,
+            751.01
+          ],
+          "id": 5
+        },
+        {
+          "n_pixels": 281,
+          "area_m2": 27793.54,
+          "area_ha": 2.7794,
+          "bbox": [
+            455,
+            1054,
+            33,
+            24
+          ],
+          "centroid": [
+            471.79,
+            1064.24
+          ],
+          "id": 6
+        },
+        {
+          "n_pixels": 259,
+          "area_m2": 25617.53,
+          "area_ha": 2.5618,
+          "bbox": [
+            930,
+            150,
+            31,
+            22
+          ],
+          "centroid": [
+            947.11,
+            157.82
+          ],
+          "id": 7
+        },
+        {
+          "n_pixels": 258,
+          "area_m2": 25518.63,
+          "area_ha": 2.5519,
+          "bbox": [
+            825,
+            519,
+            34,
+            17
+          ],
+          "centroid": [
+            843.12,
+            527.17
+          ],
+          "id": 8
+        },
+        {
+          "n_pixels": 255,
+          "area_m2": 25221.9,
+          "area_ha": 2.5222,
+          "bbox": [
+            979,
+            828,
+            21,
+            26
+          ],
+          "centroid": [
+            991.11,
+            839.66
+          ],
+          "id": 9
+        },
+        {
+          "n_pixels": 188,
+          "area_m2": 18594.97,
+          "area_ha": 1.8595,
+          "bbox": [
+            90,
+            929,
+            20,
+            18
+          ],
+          "centroid": [
+            99.7,
+            939.11
+          ],
+          "id": 10
+        },
+        {
+          "n_pixels": 185,
+          "area_m2": 18298.24,
+          "area_ha": 1.8298,
+          "bbox": [
+            478,
+            759,
+            37,
+            24
+          ],
+          "centroid": [
+            495.45,
+            771.14
+          ],
+          "id": 11
+        },
+        {
+          "n_pixels": 181,
+          "area_m2": 17902.6,
+          "area_ha": 1.7903,
+          "bbox": [
+            143,
+            898,
+            13,
+            20
+          ],
+          "centroid": [
+            149.63,
+            907.69
+          ],
+          "id": 12
+        },
+        {
+          "n_pixels": 177,
+          "area_m2": 17506.96,
+          "area_ha": 1.7507,
+          "bbox": [
+            232,
+            156,
+            23,
+            15
+          ],
+          "centroid": [
+            243.02,
+            163.02
+          ],
+          "id": 13
+        },
+        {
+          "n_pixels": 161,
+          "area_m2": 15924.41,
+          "area_ha": 1.5924,
+          "bbox": [
+            460,
+            286,
+            15,
+            16
+          ],
+          "centroid": [
+            467.26,
+            294.15
+          ],
+          "id": 14
+        },
+        {
+          "n_pixels": 140,
+          "area_m2": 13847.32,
+          "area_ha": 1.3847,
+          "bbox": [
+            1063,
+            191,
+            22,
+            25
+          ],
+          "centroid": [
+            1072.65,
+            203.21
+          ],
+          "id": 15
+        },
+        {
+          "n_pixels": 112,
+          "area_m2": 11077.85,
+          "area_ha": 1.1078,
+          "bbox": [
+            161,
+            848,
+            16,
+            14
+          ],
+          "centroid": [
+            168.88,
+            854.25
+          ],
+          "id": 16
+        },
+        {
+          "n_pixels": 107,
+          "area_m2": 10583.31,
+          "area_ha": 1.0583,
+          "bbox": [
+            900,
+            168,
+            16,
+            18
+          ],
+          "centroid": [
+            907.25,
+            176.29
+          ],
+          "id": 17
+        },
+        {
+          "n_pixels": 106,
+          "area_m2": 10484.4,
+          "area_ha": 1.0484,
+          "bbox": [
+            627,
+            349,
+            13,
+            18
+          ],
+          "centroid": [
+            632.18,
+            356.75
+          ],
+          "id": 18
+        },
+        {
+          "n_pixels": 104,
+          "area_m2": 10286.58,
+          "area_ha": 1.0287,
+          "bbox": [
+            813,
+            504,
+            15,
+            16
+          ],
+          "centroid": [
+            820.64,
+            512.27
+          ],
+          "id": 19
+        }
+      ]
+    },
+    "unet": {
+      "n_pixels": 738,
+      "area_m2": 72995.14,
+      "area_ha": 7.2995,
+      "area_km2": 0.072995,
+      "area_formatted": "7.30 ha",
+      "cluster_count": 2,
+      "largest_cluster_ha": 4.9554,
+      "inference_ms": 15281.2,
+      "clusters": [
+        {
+          "n_pixels": 501,
+          "area_m2": 49553.61,
+          "area_ha": 4.9554,
+          "bbox": [
+            977,
+            826,
+            25,
+            31
+          ],
+          "centroid": [
+            990.21,
+            840.12
+          ],
+          "id": 1
+        },
+        {
+          "n_pixels": 150,
+          "area_m2": 14836.41,
+          "area_ha": 1.4836,
+          "bbox": [
+            338,
+            170,
+            16,
+            17
+          ],
+          "centroid": [
+            346.5,
+            178.18
+          ],
+          "id": 2
+        }
+      ]
+    },
+    "upernet": {
+      "n_pixels": 64,
+      "area_m2": 6330.2,
+      "area_ha": 0.633,
+      "area_km2": 0.00633,
+      "area_formatted": "6330 m²",
+      "cluster_count": 0,
+      "largest_cluster_ha": 0.0,
+      "inference_ms": 6588.7,
+      "clusters": []
+    }
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "samples": [
+    {
+      "id": "EMSR239_AOI01_01",
+      "filename": "EMSR239_AOI01_01_S2L2A.tif",
+      "s3_key": "samples/EMSR239_AOI01_01_S2L2A.tif",
+      "size_mb": 7.23,
+      "width": 647,
+      "height": 656,
+      "bands": 12,
+      "pixel_area_m2": 99.16,
+      "center_lat": 37.8267,
+      "center_lon": -6.00133,
+      "bounds_wgs84": [
+        -6.03923,
+        37.79813,
+        -5.96344,
+        37.85527
+      ],
+      "gt_pixels": 116846,
+      "gt_ha": 1158.62,
+      "gt_cluster_count": 1,
+      "gt_clusters": [
+        {
+          "n_pixels": 116846,
+          "area_m2": 11586156.23,
+          "area_ha": 1158.6156,
+          "bbox": [
+            60,
+            88,
+            516,
+            448
+          ],
+          "centroid": [
+            309.91,
+            315.4
+          ],
+          "id": 1
+        }
+      ],
+      "gt_preview_file": "gt_EMSR239_AOI01_01.png",
+      "category": "large_fire",
+      "is_error_test": false,
+      "title_vi": "Cháy rừng quy mô lớn (EMSR239)",
+      "title_en": "Large Wildfire Event (EMSR239)",
+      "desc_vi": "Ảnh Sentinel-2 L2A 12 band với diện tích cháy lớn (~1,158 ha) — kích hoạt cảnh báo sớm Amazon SNS.",
+      "desc_en": "12-band Sentinel-2 L2A scene with large burned area (~1,158 ha) — triggers Amazon SNS early warning."
+    },
+    {
+      "id": "EMSR248_AOI04_01",
+      "filename": "EMSR248_AOI04_01_S2L2A.tif",
+      "s3_key": "samples/EMSR248_AOI04_01_S2L2A.tif",
+      "size_mb": 7.2,
+      "width": 647,
+      "height": 647,
+      "bands": 12,
+      "pixel_area_m2": 99.36,
+      "center_lat": 40.38133,
+      "center_lon": -5.0543,
+      "bounds_wgs84": [
+        -5.09152,
+        40.35152,
+        -5.01708,
+        40.41114
+      ],
+      "gt_pixels": 60668,
+      "gt_ha": 602.78,
+      "gt_cluster_count": 1,
+      "gt_clusters": [
+        {
+          "n_pixels": 60668,
+          "area_m2": 6027768.92,
+          "area_ha": 602.7769,
+          "bbox": [
+            47,
+            166,
+            538,
+            405
+          ],
+          "centroid": [
+            286.35,
+            367.47
+          ],
+          "id": 1
+        }
+      ],
+      "gt_preview_file": "gt_EMSR248_AOI04_01.png",
+      "category": "medium_fire",
+      "is_error_test": false,
+      "title_vi": "Cháy rừng quy mô trung bình (EMSR248)",
+      "title_en": "Medium Wildfire Event (EMSR248)",
+      "desc_vi": "Vùng cháy phân cụm rõ nét (~603 ha) — phù hợp kiểm tra khoanh vùng từng cụm cháy.",
+      "desc_en": "Medium wildfire scene (~603 ha) with clear burned clusters — ideal for cluster area breakdown."
+    },
+    {
+      "id": "EMSR290_AOI03_01",
+      "filename": "EMSR290_AOI03_01_S2L2A.tif",
+      "s3_key": "samples/EMSR290_AOI03_01_S2L2A.tif",
+      "size_mb": 6.87,
+      "width": 552,
+      "height": 736,
+      "bands": 12,
+      "pixel_area_m2": 100.03,
+      "center_lat": 59.84078,
+      "center_lon": 16.29089,
+      "bounds_wgs84": [
+        16.24042,
+        59.80822,
+        16.34136,
+        59.87334
+      ],
+      "gt_pixels": 3569,
+      "gt_ha": 35.7,
+      "gt_cluster_count": 1,
+      "gt_clusters": [
+        {
+          "n_pixels": 3569,
+          "area_m2": 357013.17,
+          "area_ha": 35.7013,
+          "bbox": [
+            181,
+            270,
+            52,
+            112
+          ],
+          "centroid": [
+            204.18,
+            322.46
+          ],
+          "id": 1
+        }
+      ],
+      "gt_preview_file": "gt_EMSR290_AOI03_01.png",
+      "category": "small_fire",
+      "is_error_test": false,
+      "title_vi": "Cháy rừng diện tích nhỏ (EMSR290)",
+      "title_en": "Small Wildfire Event (EMSR290)",
+      "desc_vi": "Đám cháy nhỏ (~35.7 ha), kiểm chứng khả năng phát hiện sớm vượt ngưỡng cảnh báo 10 ha.",
+      "desc_en": "Small wildfire (~35.7 ha), validating early detection above the 10 ha alert threshold."
+    },
+    {
+      "id": "EMSR214_AOI06_04",
+      "filename": "EMSR214_AOI06_04_S2L2A.tif",
+      "s3_key": "samples/EMSR214_AOI06_04_S2L2A.tif",
+      "size_mb": 24.08,
+      "width": 1137,
+      "height": 1184,
+      "bands": 12,
+      "pixel_area_m2": 98.91,
+      "center_lat": 43.28709,
+      "center_lon": 6.64551,
+      "bounds_wgs84": [
+        6.57755,
+        43.2324,
+        6.71346,
+        43.34177
+      ],
+      "gt_pixels": 0,
+      "gt_ha": 0.0,
+      "gt_cluster_count": 0,
+      "gt_clusters": [],
+      "gt_preview_file": "gt_EMSR214_AOI06_04.png",
+      "category": "non_fire",
+      "is_error_test": false,
+      "title_vi": "Ảnh không cháy / Đô thị - Đất trống (EMSR214)",
+      "title_en": "Non-Fire Urban & Bare Soil Case Study (EMSR214)",
+      "desc_vi": "Ảnh 0 ha cháy thật: Baseline V3 báo giả ~310 ha, trong khi U-Net ONNX lọc nhiễu dưới ngưỡng cảnh báo (<10 ha).",
+      "desc_en": "Zero-burn ground truth: Baseline V3 falsely flags ~310 ha, whereas U-Net ONNX stays below the 10 ha alert threshold."
+    },
+    {
+      "id": "INVALID_3BAND_TEST",
+      "filename": "invalid_3band_corrupted.tif",
+      "s3_key": "samples/invalid_3band_corrupted.tif",
+      "size_mb": 0.2119,
+      "width": 128,
+      "height": 128,
+      "bands": 3,
+      "pixel_area_m2": null,
+      "center_lat": 10.75,
+      "center_lon": 106.65,
+      "gt_pixels": 0,
+      "gt_ha": null,
+      "gt_preview_file": null,
+      "category": "error_test",
+      "is_error_test": true,
+      "title_vi": "Ảnh lỗi 3 band (Kiểm thử SQS DLQ & Alarm)",
+      "title_en": "Invalid 3-Band GeoTIFF (SQS DLQ & Alarm Test)",
+      "desc_vi": "File RGB 3 band cố tình tạo lỗi để kiểm chứng Worker từ chối file sai chuẩn và đẩy sự kiện vào Dead-Letter Queue.",
+      "desc_en": "Deliberate 3-band RGB GeoTIFF used to verify strict input validation, SQS DLQ routing, and CloudWatch Alarm."
+    }
+  ]
+}

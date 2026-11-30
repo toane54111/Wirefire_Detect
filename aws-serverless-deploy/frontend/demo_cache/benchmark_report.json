@@ -1,0 +1,64 @@
+{
+  "benchmark_scene": "EMSR239_AOI01_01_S2L2A.tif",
+  "scene_shape": [
+    12,
+    656,
+    647
+  ],
+  "unet": {
+    "checkpoint_epoch": 32,
+    "checkpoint_val_dice": 0.8260132080322364,
+    "params": 31042817,
+    "pytorch_checkpoint_mb": 118.5,
+    "onnx_model_mb": 118.41,
+    "self_contained_single_file": true,
+    "max_abs_diff_overall": 2.86102294921875e-06,
+    "parity_by_batch": {
+      "batch_1": {
+        "max_abs_diff": 2.86102294921875e-06,
+        "mean_abs_diff": 3.4863023756770417e-07
+      },
+      "batch_3": {
+        "max_abs_diff": 2.6226043701171875e-06,
+        "mean_abs_diff": 3.378345354576595e-07
+      },
+      "batch_8": {
+        "max_abs_diff": 2.86102294921875e-06,
+        "mean_abs_diff": 3.384306523912528e-07
+      }
+    },
+    "sliding_window_patches": 25,
+    "pytorch_cpu_batch1_ms": 5863.4,
+    "onnx_cpu_batch8_ms": 4129.6,
+    "speedup_factor": 1.42,
+    "mask_pixel_agreement_pct": 100.0
+  },
+  "upernet": {
+    "checkpoint_epoch": 27,
+    "checkpoint_val_dice": 0.8439655176230839,
+    "params": 37312897,
+    "pytorch_checkpoint_mb": 142.7,
+    "onnx_model_mb": 142.35,
+    "self_contained_single_file": true,
+    "max_abs_diff_overall": 5.245208740234375e-06,
+    "parity_by_batch": {
+      "batch_1": {
+        "max_abs_diff": 3.814697265625e-06,
+        "mean_abs_diff": 6.813825166318566e-07
+      },
+      "batch_3": {
+        "max_abs_diff": 5.0067901611328125e-06,
+        "mean_abs_diff": 7.542203093180433e-07
+      },
+      "batch_8": {
+        "max_abs_diff": 5.245208740234375e-06,
+        "mean_abs_diff": 7.119735982996644e-07
+      }
+    },
+    "sliding_window_patches": 25,
+    "pytorch_cpu_batch1_ms": 3389.0,
+    "onnx_cpu_batch8_ms": 2016.3,
+    "speedup_factor": 1.68,
+    "mask_pixel_agreement_pct": 100.0
+  }
+}

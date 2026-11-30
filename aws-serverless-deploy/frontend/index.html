@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="vi" data-bs-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentinel-2 Wildfire Studio | AWS Serverless GeoAI</title>
+  <link rel="stylesheet" href="vendor/tabler/tabler.min.css" />
+  <link rel="stylesheet" href="vendor/tabler-icons/tabler-icons.min.css" />
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <div class="wf-shell">
+    <!-- 48px Top Application Rail -->
+    <header class="wf-topbar">
+      <div class="d-flex align-items-center gap-3 min-w-0">
+        <div class="wf-brand">
+          <span class="wf-brand-mark" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 12c2 -2.96 0 -7 -1 -8c0 3.038 -1.773 4.741 -3 6c-1.226 1.26 -2 3.24 -2 5a6 6 0 1 0 12 0c0 -1.532 -1.056 -3.94 -2 -5c-1.786 3 -2.791 3 -4 2z" />
+            </svg>
+          </span>
+          <span id="app-title">Sentinel-2 Wildfire Studio</span>
+        </div>
+
+        <nav class="wf-nav-tabs" aria-label="Primary Views">
+          <button type="button" class="wf-nav-tab active" data-view="inspector">
+            <i class="ti ti-scan"></i>
+            <span id="nav-lbl-inspector">Soi ảnh &amp; Phân vùng</span>
+          </button>
+          <button type="button" class="wf-nav-tab" data-view="map">
+            <i class="ti ti-map-2"></i>
+            <span id="nav-lbl-map">Bản đồ Vệ tinh</span>
+          </button>
+          <button type="button" class="wf-nav-tab" data-view="ops">
+            <i class="ti ti-cloud-upload"></i>
+            <span id="nav-lbl-ops">AWS Cloud Ops &amp; Upload</span>
+          </button>
+          <button type="button" class="wf-nav-tab" data-view="benchmarks">
+            <i class="ti ti-chart-bar"></i>
+            <span id="nav-lbl-bench">Thực nghiệm</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <span id="mode-badge" class="badge bg-amber-lt d-none d-md-inline-flex align-items-center gap-1 py-1 px-2">
+          <i class="ti ti-database"></i>
+          <span id="mode-badge-text">Local Demo Cache</span>
+        </span>
+
+        <div class="btn-group btn-group-sm" role="group" aria-label="Language">
+          <button id="btn-lang-vi" type="button" class="btn btn-primary">VI</button>
+          <button id="btn-lang-en" type="button" class="btn btn-outline-light">EN</button>
+        </div>
+
+        <button id="btn-theme-toggle" type="button" class="btn btn-sm btn-icon btn-outline-light" title="Theme">
+          <i id="icon-theme" class="ti ti-moon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Full-Viewport Workspace -->
+    <main class="wf-workspace">
+      <!-- VIEW 1: IMAGERY INSPECTOR -->
+      <section id="view-inspector" class="wf-view active">
+        <div class="st-layout">
+          <!-- Sidebar: same controls as 17_web_app.py -->
+          <aside class="st-sidebar" id="st-sidebar">
+            <h2 class="st-sidebar-title"><i class="ti ti-settings"></i><span data-i18n="cfgTitle">Cấu hình</span></h2>
+
+            <div class="st-field">
+              <div class="st-label" data-i18n="sourceLabel">Nguồn ảnh</div>
+              <label class="st-radio">
+                <input type="radio" name="st-source" value="sample" checked />
+                <span data-i18n="sourceSample">Dùng ảnh mẫu (test set)</span>
+              </label>
+              <label class="st-radio">
+                <input type="radio" name="st-source" value="upload" />
+                <span data-i18n="sourceUpload">Upload ảnh .tif của bạn</span>
+              </label>
+            </div>
+
+            <hr class="st-hr" />
+
+            <div class="st-field">
+              <label class="st-label" for="st-model-select" data-i18n="modelLabel">Model</label>
+              <select id="st-model-select" class="form-select">
+                <option value="unet" data-i18n="optUnet">U-Net (best)</option>
+                <option value="upernet" data-i18n="optUpernet">UPerNet</option>
+                <option value="v3" data-i18n="optV3">Baseline V3 (truyền thống)</option>
+                <option value="all" data-i18n="optAll">So sánh cả 3</option>
+              </select>
+            </div>
+
+            <hr class="st-hr" />
+
+            <label class="form-check form-switch st-field mb-0">
+              <input id="st-toggle-labels" class="form-check-input" type="checkbox" />
+              <span class="form-check-label" data-i18n="toggleLabels">Hiện diện tích trên hình</span>
+            </label>
+            <div class="st-caption mt-1" data-i18n="toggleLabelsHelp">Bật để xem nhãn diện tích trên từng cụm. Tắt để xem ảnh sạch (vẫn hover được).</div>
+
+            <hr class="st-hr" />
+
+            <div class="st-field">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="st-label mb-0" data-i18n="opacityLabel">Độ đậm lớp phủ</span>
+                <span id="st-opacity-val" class="small fw-semibold wf-mono">100%</span>
+              </div>
+              <input id="st-opacity" type="range" class="form-range" min="0.2" max="1" step="0.05" value="1" />
+            </div>
+
+            <div class="st-field mt-3">
+              <div class="st-label" data-i18n="displayLabel">Kiểu hiển thị (khi chọn 1 model)</div>
+              <div class="wf-seg" id="st-display-seg">
+                <button type="button" class="wf-seg-btn active" data-display="side"><i class="ti ti-layout-columns"></i><span data-i18n="dispSide">Song song</span></button>
+                <button type="button" class="wf-seg-btn" data-display="swipe"><i class="ti ti-arrows-left-right"></i><span data-i18n="dispSwipe">Kéo so sánh</span></button>
+              </div>
+            </div>
+
+            <hr class="st-hr" />
+
+            <div class="st-label" data-i18n="locatorLabel">Vị trí cảnh trên bản đồ</div>
+            <div id="st-mini-map" class="st-mini-map"></div>
+            <div class="st-caption mt-1 wf-mono" id="st-mini-coords">—</div>
+
+            <hr class="st-hr" />
+
+            <div class="st-caption" id="st-device-caption">Thiết bị: ONNX Runtime CPU</div>
+          </aside>
+
+          <!-- Main area -->
+          <div class="st-main">
+            <div class="st-block">
+              <h1 class="st-title"><i class="ti ti-flame text-orange"></i><span data-i18n="mainTitle">Phát hiện cháy rừng trên ảnh vệ tinh Sentinel-2</span></h1>
+              <p class="st-subtitle" data-i18n="mainSubtitle">Đồ án xử lý ảnh số · So sánh phương pháp truyền thống và deep learning · Triển khai Serverless trên AWS</p>
+
+              <!-- Source: sample -->
+              <div id="st-source-sample" class="st-field">
+                <label class="st-label" for="st-sample-select" id="st-sample-label">Chọn ảnh</label>
+                <select id="st-sample-select" class="form-select"></select>
+                <div id="st-gallery" class="st-gallery"></div>
+              </div>
+
+              <!-- Source: upload -->
+              <div id="st-source-upload" class="d-none">
+                <div class="st-info">
+                  <div class="fw-semibold mb-1"><i class="ti ti-clipboard-list me-1"></i><span data-i18n="uploadReqTitle">Yêu cầu file upload:</span></div>
+                  <ul class="mb-0 ps-3" id="st-upload-req">
+                    <li>Đuôi <code>.tif</code> hoặc <code>.tiff</code></li>
+                    <li>12 band (Sentinel-2 L2A)</li>
+                    <li>Giá trị reflectance [0, 2]</li>
+                    <li>Kích thước tối đa: 2000×2000 pixel</li>
+                    <li>Khuyến nghị: file <code>S2L2A.tif</code> từ dataset Wildfires-CEMS</li>
+                  </ul>
+                </div>
+                <label for="st-file-input" class="st-uploader">
+                  <i class="ti ti-cloud-upload fs-1"></i>
+                  <div>
+                    <div class="fw-semibold" data-i18n="uploaderTitle">Chọn file .tif</div>
+                    <div class="st-caption" id="st-file-name" data-i18n="uploaderHint">Kéo thả hoặc bấm để chọn · Upload thẳng lên Amazon S3 (Presigned URL)</div>
+                  </div>
+                  <input id="st-file-input" type="file" accept=".tif,.tiff" class="d-none" />
+                </label>
+                <button id="st-btn-upload" type="button" class="btn btn-primary mt-2" disabled>
+                  <i class="ti ti-upload me-1"></i><span data-i18n="btnUpload">Upload lên S3 &amp; Phân tích</span>
+                </button>
+                <div id="st-upload-progress" class="progress progress-sm mt-2 d-none"><div class="progress-bar" style="width:0%"></div></div>
+                <div id="st-upload-msg" class="mt-2"></div>
+              </div>
+
+              <hr class="st-hr" />
+
+              <div id="st-result-area">
+                <div class="st-caption">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: FULL-SCREEN SATELLITE MAP -->
+      <section id="view-map" class="wf-view">
+        <div class="wf-map-view">
+          <div id="full-leaflet-map"></div>
+          <div class="wf-map-overlay">
+            <div class="p-2 border-bottom d-flex justify-content-between align-items-center">
+              <span class="fw-semibold small" id="lbl-map-overlay-title">
+                <i class="ti ti-world me-1"></i>Cảnh cháy rừng Sentinel-2
+              </span>
+              <button id="btn-map-fit-all" type="button" class="btn btn-sm btn-outline-primary py-0 px-2">
+                Zoom All
+              </button>
+            </div>
+            <div id="map-scene-list" class="list-group list-group-flush">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: AWS CLOUD OPS & UPLOAD -->
+      <section id="view-ops" class="wf-view">
+        <div class="wf-scroll-view">
+          <div class="container-xl">
+            <!-- Horizontal Pipeline Stepper -->
+            <div class="card mb-3">
+              <div class="card-header py-2">
+                <h3 class="card-title small text-uppercase text-secondary mb-0">
+                  <i class="ti ti-git-branch me-1"></i>
+                  <span id="lbl-pipeline-status">Trạng thái Pipeline AWS Serverless</span>
+                </h3>
+                <div class="card-actions d-flex align-items-center gap-2">
+                  <span class="small text-secondary">Job ID:</span>
+                  <span id="current-job-id" class="badge bg-secondary-lt wf-mono">—</span>
+                </div>
+              </div>
+              <div class="card-body py-3">
+                <ul id="pipeline-steps" class="steps steps-counter steps-primary my-1">
+                  <li class="step-item" data-step="upload">S3 Presigned / Sample Trigger</li>
+                  <li class="step-item" data-step="sqs">Amazon SQS Queue</li>
+                  <li class="step-item" data-step="worker">Lambda Container (ONNX)</li>
+                  <li class="step-item" data-step="done">DynamoDB, CloudWatch &amp; SNS</li>
+                </ul>
+                <div id="pipeline-error-box" class="d-none alert alert-danger py-2 px-3 small mt-3 mb-0"></div>
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <!-- Left: Direct S3 Presigned Upload + DLQ Fault Test -->
+              <div class="col-lg-5 d-flex flex-column gap-3">
+                <div class="card">
+                  <div class="card-header py-2">
+                    <h3 class="card-title small text-uppercase text-secondary mb-0">
+                      <i class="ti ti-cloud-upload me-1"></i>
+                      <span id="lbl-upload-card">Upload GeoTIFF 12-band qua S3 Presigned URL</span>
+                    </h3>
+                  </div>
+                  <div class="card-body">
+                    <div class="mb-2">
+                      <label id="lbl-ops-model" for="select-ops-model" class="form-label small fw-semibold mb-1">Chế độ suy luận khi chạy</label>
+                      <select id="select-ops-model" class="form-select form-select-sm">
+                        <option value="all">So sánh cả 3 (V3 · U-Net · UPerNet)</option>
+                        <option value="unet">U-Net ONNX (Best)</option>
+                        <option value="upernet">UPerNet ResNet50 ONNX</option>
+                        <option value="v3">Baseline V3 (NBR + NDWI)</option>
+                      </select>
+                    </div>
+
+                    <label for="file-input" class="wf-dropzone d-block mb-2">
+                      <i class="ti ti-file-upload fs-1 text-secondary d-block mb-1"></i>
+                      <div id="lbl-dropzone" class="fw-medium small">Chọn file GeoTIFF 12 band (.tif / .tiff)</div>
+                      <div id="lbl-dropzone-hint" class="text-secondary" style="font-size: 0.72rem;">
+                        Đẩy thẳng lên S3 bỏ qua giới hạn 10 MB của API Gateway (tối đa 2000×2000 px)
+                      </div>
+                      <input id="file-input" type="file" accept=".tif,.tiff" class="d-none" />
+                    </label>
+
+                    <div class="small text-secondary mb-2" style="font-size: 0.74rem;">
+                      <i class="ti ti-shield-check text-green me-1"></i>
+                      <span id="lbl-validation-rules">Kiểm tra 3 lớp: .tif/.tiff · đủ 12 band S2L2A · reflectance [0, 2]</span>
+                    </div>
+
+                    <div id="selected-file-info" class="d-none alert alert-secondary py-2 px-2 small mb-2"></div>
+
+                    <button id="btn-upload-analyze" type="button" disabled class="btn btn-primary w-100 btn-sm mb-2">
+                      <i class="ti ti-upload me-1"></i>
+                      <span id="lbl-btn-upload">Upload lên S3 &amp; Phân tích</span>
+                    </button>
+
+                    <div id="upload-progress-wrap" class="d-none">
+                      <div class="d-flex justify-content-between small text-secondary mb-1">
+                        <span>S3 Presigned PUT...</span>
+                        <span id="upload-progress-pct" class="wf-mono">0%</span>
+                      </div>
+                      <div class="progress progress-sm">
+                        <div id="upload-progress-bar" class="progress-bar bg-primary" style="width: 0%"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- SQS DLQ & CloudWatch Alarm Fault-Tolerance Test Card -->
+                <div class="card border-danger-subtle">
+                  <div class="card-header py-2">
+                    <h3 class="card-title small text-uppercase text-danger mb-0">
+                      <i class="ti ti-alert-triangle me-1"></i>
+                      <span id="lbl-dlq-card">Kiểm thử Chịu lỗi (SQS DLQ &amp; CloudWatch Alarm)</span>
+                    </h3>
+                  </div>
+                  <div class="card-body small">
+                    <p id="lbl-dlq-desc" class="text-secondary mb-2">
+                      Gửi file giả lập RGB 3-band (<code>invalid_3band_corrupted.tif</code>) để kiểm chứng Worker từ chối đúng chuẩn, ghi lỗi DynamoDB và đẩy message sang Dead-Letter Queue sau 2 lần retry.
+                    </p>
+                    <button id="btn-run-dlq-test" type="button" class="btn btn-outline-danger btn-sm">
+                      <i class="ti ti-bug me-1"></i>
+                      <span id="lbl-btn-dlq">Chạy kiểm thử file lỗi 3-band</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right: DynamoDB WildfireJobs History Table -->
+              <div class="col-lg-7">
+                <div class="card h-100">
+                  <div class="card-header py-2">
+                    <h3 class="card-title small text-uppercase text-secondary mb-0">
+                      <i class="ti ti-database me-1"></i>
+                      <span id="lbl-jobs-table">Bảng lịch sử xử lý (Amazon DynamoDB: WildfireJobs)</span>
+                    </h3>
+                    <div class="card-actions">
+                      <button id="btn-refresh-jobs" type="button" class="btn btn-sm btn-outline-secondary">
+                        <i class="ti ti-refresh me-1"></i>Refresh
+                      </button>
+                    </div>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-vcenter table-hover card-table small">
+                      <thead>
+                        <tr>
+                          <th>Scene / File</th>
+                          <th>Status</th>
+                          <th>Mode</th>
+                          <th>Area</th>
+                          <th>SNS</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody id="ops-jobs-tbody" class="wf-mono">
+                        <tr><td colspan="6" class="text-center text-secondary py-4">—</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: EXPERIMENTAL BENCHMARKS & COST -->
+      <section id="view-benchmarks" class="wf-view">
+        <div class="wf-scroll-view">
+          <div class="container-xl d-flex flex-column gap-3">
+            <div class="card">
+              <div class="card-header py-2">
+                <h3 class="card-title small text-uppercase text-secondary mb-0" id="lbl-bench-title-1">
+                  1. Đánh giá thống nhất toàn ảnh (99 ảnh test Wildfires-CEMS) &amp; So sánh IGARSS 2023
+                </h3>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-vcenter card-table small wf-mono">
+                  <thead>
+                    <tr>
+                      <th>Method</th>
+                      <th>Precision</th>
+                      <th>Recall</th>
+                      <th>F1 Score</th>
+                      <th>IoU</th>
+                      <th>Area MAE (88 fires)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Baseline V1 (Otsu)</td>
+                      <td>15.12%</td>
+                      <td>89.06%</td>
+                      <td>25.85%</td>
+                      <td>14.75%</td>
+                      <td>—</td>
+                    </tr>
+                    <tr>
+                      <td>Baseline V2 (NBR &lt; -0.10)</td>
+                      <td>44.30%</td>
+                      <td>75.71%</td>
+                      <td>55.90%</td>
+                      <td>40.89%</td>
+                      <td>—</td>
+                    </tr>
+                    <tr>
+                      <td>Baseline V3 (NBR + NDWI)</td>
+                      <td>82.54%</td>
+                      <td>75.66%</td>
+                      <td>78.95%</td>
+                      <td>65.22%</td>
+                      <td>434.13 ha (21.6% med)</td>
+                    </tr>
+                    <tr class="table-active fw-bold">
+                      <td>U-Net (31.04M, scratch) — Best</td>
+                      <td>87.53%</td>
+                      <td>92.78%</td>
+                      <td>90.08%</td>
+                      <td>81.95%</td>
+                      <td>217.90 ha (14.6% med)</td>
+                    </tr>
+                    <tr>
+                      <td>UPerNet RN50 (37.31M, scratch)</td>
+                      <td>81.01%</td>
+                      <td>93.14%</td>
+                      <td>86.65%</td>
+                      <td>76.44%</td>
+                      <td>344.42 ha (19.9% med)</td>
+                    </tr>
+                    <tr class="text-secondary">
+                      <td>Paper UPerNet RN50 (IGARSS 2023, scratch)</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>82.33%</td>
+                      <td>70.94%</td>
+                      <td>—</td>
+                    </tr>
+                    <tr class="text-secondary">
+                      <td>Paper SegFormer MiT-B3 (IGARSS 2023, scratch)</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>89.01%</td>
+                      <td>80.22%</td>
+                      <td>—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-footer small text-secondary" id="lbl-bench-wilcoxon">
+                Kiểm định Wilcoxon signed-rank trên IoU 88 ảnh có cháy: U-Net vượt UPerNet có ý nghĩa thống kê (p = 0.0001 &lt; 0.05). Ở case ảnh không cháy EMSR214_AOI06_04, Baseline V3 báo giả 309.93 ha trong khi U-Net chỉ 7.30 ha và UPerNet 0.63 ha.
+              </div>
+            </div>
+
+            <div class="row g-3">
+              <div class="col-lg-7">
+                <div class="card h-100">
+                  <div class="card-header py-2">
+                    <h3 class="card-title small text-uppercase text-secondary mb-0" id="lbl-bench-title-2">
+                      2. Tối ưu hóa Serverless Lambda Container: PyTorch vs ONNX Runtime CPU
+                    </h3>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-vcenter card-table small wf-mono">
+                      <thead>
+                        <tr>
+                          <th>Model</th>
+                          <th>Size (.pt → .onnx)</th>
+                          <th>Max Diff</th>
+                          <th>Pixel Match</th>
+                          <th>CPU Latency</th>
+                        </tr>
+                      </thead>
+                      <tbody id="bench-onnx-tbody">
+                        <tr><td colspan="5" class="text-secondary text-center py-3">Loading benchmark_report.json...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="card-footer small text-secondary" id="lbl-bench-psp-note">
+                    UPerNet PSP Module sử dụng <code>AdaptiveAvgPool2d</code> (3×3, 6×6 trên feature map 8×8) được thay bằng <code>ExactAdaptiveAvgPool2d</code> để export ONNX chuẩn xác với sai số &lt; 6e-6.
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-5">
+                <div class="card h-100">
+                  <div class="card-header py-2">
+                    <h3 class="card-title small text-uppercase text-secondary mb-0" id="lbl-bench-title-3">
+                      3. So sánh Chi phí Vận hành trên AWS (500 cảnh/tháng)
+                    </h3>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-vcenter card-table small wf-mono">
+                      <thead>
+                        <tr>
+                          <th>Architecture</th>
+                          <th>Est. Cost / Month</th>
+                          <th>Notes</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>EC2 GPU (g4dn.xlarge 24/7)</td>
+                          <td class="text-danger">~$384.00</td>
+                          <td>Lãng phí idle</td>
+                        </tr>
+                        <tr>
+                          <td>EC2 CPU (t3.large 24/7)</td>
+                          <td class="text-warning">~$67.70</td>
+                          <td>Không tự scale-to-zero</td>
+                        </tr>
+                        <tr class="table-active fw-bold">
+                          <td>Serverless Lambda ONNX</td>
+                          <td class="text-success">~$1.50</td>
+                          <td>Scale-to-zero + S3 7d TTL</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="vendor/tabler/tabler.min.js"></script>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/plotly/plotly-2.35.2.min.js"></script>
+  <script src="config.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+</body>
+</html>

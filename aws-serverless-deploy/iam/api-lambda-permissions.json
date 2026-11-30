@@ -1,0 +1,52 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "CloudWatchLogsWrite",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": "arn:aws:logs:<AWS_REGION>:<AWS_ACCOUNT_ID>:log-group:/aws/lambda/wildfire-api-handler:*"
+    },
+    {
+      "Sid": "S3PresignUploadAndReadResults",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject"
+      ],
+      "Resource": "arn:aws:s3:::<DATA_BUCKET_NAME>/uploads/*"
+    },
+    {
+      "Sid": "S3PresignReadResultsAndSamples",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::<DATA_BUCKET_NAME>/results/*",
+        "arn:aws:s3:::<DATA_BUCKET_NAME>/samples/*"
+      ]
+    },
+    {
+      "Sid": "SQSSendSampleJobs",
+      "Effect": "Allow",
+      "Action": [
+        "sqs:SendMessage"
+      ],
+      "Resource": "arn:aws:sqs:<AWS_REGION>:<AWS_ACCOUNT_ID>:wildfire-inference-queue"
+    },
+    {
+      "Sid": "DynamoDBJobsAccess",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:PutItem",
+        "dynamodb:GetItem",
+        "dynamodb:Scan"
+      ],
+      "Resource": "arn:aws:dynamodb:<AWS_REGION>:<AWS_ACCOUNT_ID>:table/WildfireJobs"
+    }
+  ]
+}

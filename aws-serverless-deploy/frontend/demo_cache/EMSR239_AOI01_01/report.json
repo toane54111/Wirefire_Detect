@@ -1,0 +1,289 @@
+{
+  "filename": "EMSR239_AOI01_01_S2L2A.tif",
+  "model_mode": "all",
+  "primary_model": "unet",
+  "alert_threshold_ha": 10.0,
+  "alert_triggered": true,
+  "primary_area_ha": 1187.1531,
+  "primary_area_km2": 11.871531,
+  "primary_cluster_count": 1,
+  "total_processing_ms": 7193.4,
+  "metadata": {
+    "width": 647,
+    "height": 656,
+    "bands": 12,
+    "pixel_area_m2": 99.16,
+    "crs": "EPSG:4326",
+    "center_lat": 37.8267,
+    "center_lon": -6.00133,
+    "bounds_wgs84": [
+      -6.03923,
+      37.79813,
+      -5.96344,
+      37.85527
+    ],
+    "google_maps_url": "https://www.google.com/maps?q=37.82670,-6.00133&t=k&z=12"
+  },
+  "models": {
+    "v3": {
+      "n_pixels": 112261,
+      "area_m2": 11131519.13,
+      "area_ha": 1113.1519,
+      "area_km2": 11.131519,
+      "area_formatted": "11.13 km²",
+      "cluster_count": 12,
+      "largest_cluster_ha": 1061.8875,
+      "inference_ms": 11.3,
+      "clusters": [
+        {
+          "n_pixels": 107091,
+          "area_m2": 10618874.9,
+          "area_ha": 1061.8875,
+          "bbox": [
+            61,
+            89,
+            514,
+            407
+          ],
+          "centroid": [
+            305.23,
+            314.08
+          ],
+          "id": 1
+        },
+        {
+          "n_pixels": 1525,
+          "area_m2": 151215.17,
+          "area_ha": 15.1215,
+          "bbox": [
+            587,
+            218,
+            60,
+            52
+          ],
+          "centroid": [
+            614.25,
+            242.89
+          ],
+          "id": 2
+        },
+        {
+          "n_pixels": 460,
+          "area_m2": 45612.45,
+          "area_ha": 4.5612,
+          "bbox": [
+            595,
+            372,
+            30,
+            24
+          ],
+          "centroid": [
+            609.52,
+            385.09
+          ],
+          "id": 3
+        },
+        {
+          "n_pixels": 380,
+          "area_m2": 37679.85,
+          "area_ha": 3.768,
+          "bbox": [
+            466,
+            501,
+            23,
+            34
+          ],
+          "centroid": [
+            476.56,
+            514.37
+          ],
+          "id": 4
+        },
+        {
+          "n_pixels": 288,
+          "area_m2": 28557.36,
+          "area_ha": 2.8557,
+          "bbox": [
+            620,
+            402,
+            27,
+            26
+          ],
+          "centroid": [
+            635.28,
+            417.51
+          ],
+          "id": 5
+        },
+        {
+          "n_pixels": 265,
+          "area_m2": 26276.74,
+          "area_ha": 2.6277,
+          "bbox": [
+            545,
+            180,
+            24,
+            37
+          ],
+          "centroid": [
+            557.58,
+            196.59
+          ],
+          "id": 6
+        },
+        {
+          "n_pixels": 236,
+          "area_m2": 23401.17,
+          "area_ha": 2.3401,
+          "bbox": [
+            398,
+            481,
+            27,
+            15
+          ],
+          "centroid": [
+            413.01,
+            487.25
+          ],
+          "id": 7
+        },
+        {
+          "n_pixels": 219,
+          "area_m2": 21715.49,
+          "area_ha": 2.1715,
+          "bbox": [
+            629,
+            365,
+            18,
+            16
+          ],
+          "centroid": [
+            638.71,
+            372.69
+          ],
+          "id": 8
+        },
+        {
+          "n_pixels": 151,
+          "area_m2": 14972.78,
+          "area_ha": 1.4973,
+          "bbox": [
+            579,
+            278,
+            19,
+            17
+          ],
+          "centroid": [
+            589.85,
+            285.61
+          ],
+          "id": 9
+        },
+        {
+          "n_pixels": 149,
+          "area_m2": 14774.47,
+          "area_ha": 1.4774,
+          "bbox": [
+            374,
+            482,
+            20,
+            12
+          ],
+          "centroid": [
+            382.58,
+            486.87
+          ],
+          "id": 10
+        },
+        {
+          "n_pixels": 128,
+          "area_m2": 12692.16,
+          "area_ha": 1.2692,
+          "bbox": [
+            573,
+            256,
+            23,
+            14
+          ],
+          "centroid": [
+            585.55,
+            262.86
+          ],
+          "id": 11
+        },
+        {
+          "n_pixels": 106,
+          "area_m2": 10510.69,
+          "area_ha": 1.0511,
+          "bbox": [
+            91,
+            566,
+            20,
+            10
+          ],
+          "centroid": [
+            99.09,
+            570.58
+          ],
+          "id": 12
+        }
+      ]
+    },
+    "unet": {
+      "n_pixels": 119724,
+      "area_m2": 11871531.49,
+      "area_ha": 1187.1531,
+      "area_km2": 11.871531,
+      "area_formatted": "11.87 km²",
+      "cluster_count": 1,
+      "largest_cluster_ha": 1187.1333,
+      "inference_ms": 4591.5,
+      "clusters": [
+        {
+          "n_pixels": 119722,
+          "area_m2": 11871333.17,
+          "area_ha": 1187.1333,
+          "bbox": [
+            60,
+            88,
+            516,
+            447
+          ],
+          "centroid": [
+            310.55,
+            315.57
+          ],
+          "id": 1
+        }
+      ]
+    },
+    "upernet": {
+      "n_pixels": 116080,
+      "area_m2": 11510201.59,
+      "area_ha": 1151.0202,
+      "area_km2": 11.510202,
+      "area_formatted": "11.51 km²",
+      "cluster_count": 1,
+      "largest_cluster_ha": 1151.0202,
+      "inference_ms": 2313.3,
+      "clusters": [
+        {
+          "n_pixels": 116080,
+          "area_m2": 11510201.59,
+          "area_ha": 1151.0202,
+          "bbox": [
+            61,
+            95,
+            511,
+            431
+          ],
+          "centroid": [
+            311.06,
+            315.55
+          ],
+          "id": 1
+        }
+      ]
+    }
+  }
+}

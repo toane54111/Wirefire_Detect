@@ -1,0 +1,2 @@
+aws-serverless-deploy/backend/worker/models/*.onnx filter=lfs diff=lfs merge=lfs -text
+aws-serverless-deploy/backend/worker/Dockerfile text eol=lf
