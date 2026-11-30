@@ -33,7 +33,7 @@ MAX_IMAGE_SIZE = 2000
 MIN_PIXELS_CLUSTER = 100
 DEFAULT_PIXEL_AREA_M2 = 100.0
 PATCH_SIZE = 256
-BATCH_SIZE = 8
+BATCH_SIZE = int(os.environ.get("INFERENCE_BATCH_SIZE", "2"))
 
 NBR_THRESHOLD = -0.10
 NDWI_THRESHOLD = 0.0
@@ -56,7 +56,10 @@ class ValidationError(ValueError):
 def create_ort_session(model_path: str | Path) -> ort.InferenceSession:
     """Create a CPU-optimized ONNX Runtime session for Sentinel-2 segmentation."""
     opts = ort.SessionOptions()
-    opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
+    opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+    opts.enable_cpu_mem_arena = False
+    opts.intra_op_num_threads = int(os.environ.get("ORT_INTRA_THREADS", "3"))
+    opts.inter_op_num_threads = 1
     return ort.InferenceSession(
         str(model_path),
         sess_options=opts,

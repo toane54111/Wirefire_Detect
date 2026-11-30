@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import traceback
 from datetime import datetime, timezone
 from decimal import Decimal
@@ -34,10 +35,9 @@ UPERNET_MODEL_PATH = Path(
     os.environ.get("UPERNET_MODEL_PATH", str(Path(__file__).parent / "models" / "upernet_sentinel2.onnx"))
 )
 
-# Cold-start + lazy ONNX Runtime session cache across warm Lambda invocations
+# Lazy ONNX Runtime session cache across warm Lambda invocations
+# (avoids AWS Lambda's 10s INIT phase timeout on cold start)
 _ORT_SESSIONS: dict[str, Any] = {}
-if UNET_MODEL_PATH.exists():
-    _ORT_SESSIONS["unet"] = create_ort_session(UNET_MODEL_PATH)
 
 
 def _get_ort_sessions(model_mode: str) -> dict[str, Any]:
@@ -292,8 +292,7 @@ def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
                 "report_key": report_key,
                 "report": compact_report,
             }
-            if existing_item.get("ttl"):
-                item_update["ttl"] = existing_item["ttl"]
+            item_update["ttl"] = existing_item.get("ttl") or (int(time.time()) + 7 * 86400)
 
             table.put_item(Item=to_dynamodb_safe(item_update))
 

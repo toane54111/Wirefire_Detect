@@ -22,7 +22,9 @@ from pathlib import Path
 from typing import Any
 
 import boto3
+from botocore.config import Config
 
+AWS_REGION = os.environ.get("AWS_REGION", "ap-southeast-1")
 DATA_BUCKET = os.environ.get("DATA_BUCKET", "")
 JOBS_TABLE = os.environ.get("JOBS_TABLE", "WildfireJobs")
 SQS_QUEUE_URL = os.environ.get("SQS_QUEUE_URL", "")
@@ -107,7 +109,12 @@ def handler(event: dict[str, Any], context: Any) -> dict[str, Any]:
     if method == "GET" and path == "/samples":
         return _response(200, {"samples": _load_manifest()})
 
-    s3_client = boto3.client("s3")
+    s3_client = boto3.client(
+        "s3",
+        region_name=AWS_REGION,
+        endpoint_url=f"https://s3.{AWS_REGION}.amazonaws.com",
+        config=Config(signature_version="s3v4"),
+    )
     dynamodb = boto3.resource("dynamodb")
     table = dynamodb.Table(JOBS_TABLE)
 

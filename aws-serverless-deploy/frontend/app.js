@@ -393,8 +393,14 @@
       </div>`;
     }
 
+    const rerunBtn = (!IS_DEMO_MODE && sample && !sample.is_error_test)
+      ? `<button type="button" id="st-btn-rerun-aws" class="btn btn-sm btn-outline-primary"><i class="ti ti-refresh me-1"></i>${state.lang === "vi" ? "Chạy lại trên AWS" : "Re-run on AWS"}</button>`
+      : "";
     const header = `
-      <h2 class="st-result-title">${tr.result} · ${esc(sample ? sample.id : report.filename)}</h2>
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <h2 class="st-result-title mb-0">${tr.result} · ${esc(sample ? sample.id : report.filename)}</h2>
+        ${rerunBtn}
+      </div>
       <div class="st-caption">${tr.pixelSize}: ~${Number(meta.pixel_area_m2).toFixed(1)} m² · ${tr.image}: ${meta.width}×${meta.height} pixel · ${report.total_processing_ms} ms</div>
       ${alertHtml}`;
 
@@ -436,9 +442,9 @@
       }
     }
 
-    // Ground Truth expander (same as Streamlit "Xem Ground Truth để so sánh")
+    // Ground Truth expander (available for benchmark sample scenes in both Demo and AWS Live)
     let gtHtml = "";
-    const gtUrl = sample && sample.gt_preview_file && IS_DEMO_MODE ? `./demo_cache/${sample.gt_preview_file}` : null;
+    const gtUrl = sample && sample.gt_preview_file ? `./demo_cache/${sample.gt_preview_file}` : null;
     if (gtUrl) {
       const errRows = ["v3", "unet", "upernet"].filter((k) => models[k]).map((k) => {
         const d = models[k];
@@ -498,6 +504,8 @@
       exp.addEventListener("toggle", () => { if (exp.open) drawGt(); });
     }
 
+    const btnRerun = $("st-btn-rerun-aws");
+    if (btnRerun && sample) btnRerun.addEventListener("click", () => runSample(sample.id, "all", true));
     wireSwipe();
     renderAreaChart(models, sample);
     wireAgreement(job, models, sample, gtUrl, meta, wasAgreeOpen);
@@ -636,6 +644,7 @@
   function loadImage(url) {
     return new Promise((resolve, reject) => {
       const img = new Image();
+      if (/^https?:\/\//i.test(url)) img.crossOrigin = "anonymous";
       img.onload = () => resolve(img);
       img.onerror = reject;
       img.src = url;
@@ -831,8 +840,15 @@
         } catch {}
       }));
     } else {
-      const { data } = await fetchJson(`${API_BASE}/samples`);
-      state.samples = data.samples || [];
+      const [samplesRes, jobsRes] = await Promise.all([
+        fetchJson(`${API_BASE}/samples`),
+        fetchJson(`${API_BASE}/jobs`).catch(() => ({ ok: false, data: { jobs: [] } })),
+      ]);
+      state.samples = (samplesRes.data && samplesRes.data.samples) || [];
+      if (jobsRes.ok && jobsRes.data && Array.isArray(jobsRes.data.jobs)) {
+        state.history = jobsRes.data.jobs;
+        renderJobsTable();
+      }
     }
     renderSampleSelect();
     renderMapSceneList();
@@ -841,7 +857,7 @@
     if (first) await runSample(first.id);
   }
 
-  async function runSample(sampleId, forcedMode = null) {
+  async function runSample(sampleId, forcedMode = null, forceRerun = false) {
     const sample = state.samples.find((s) => s.id === sampleId);
     state.currentSampleId = sampleId;
     document.querySelectorAll("#st-gallery [data-thumb]").forEach((b) => b.classList.toggle("active", b.dataset.thumb === sampleId));
@@ -880,7 +896,31 @@
       return;
     }
 
-    // AWS Live: always request all 3 models so switching the Model select never needs a re-run
+    // AWS Live: reuse latest COMPLETED job from DynamoDB instantly unless forceRerun is requested
+    if (!forceRerun && sample && !sample.is_error_test) {
+      const cached = state.history.find(
+        (j) => j.status === "COMPLETED" && (j.sample_id === sampleId || j.filename === sample.filename)
+      );
+      if (cached) {
+        try {
+          if (state.pollTimer) clearInterval(state.pollTimer);
+          showResultMessage("info", t().loading);
+          const { ok, data: item } = await fetchJson(`${API_BASE}/jobs/${cached.job_id}`);
+          if (ok && item.status === "COMPLETED" && item.report) {
+            item.sample_id = item.sample_id || sampleId;
+            setText("current-job-id", item.job_id);
+            setPipelineStep("done");
+            state.currentJob = item;
+            renderResults();
+            return;
+          }
+        } catch (err) {
+          console.warn("Cached job fetch fallback to live run:", err);
+        }
+      }
+    }
+
+    // AWS Live: enqueue fresh inference on SQS -> Lambda Container (all 3 models)
     try {
       showResultMessage("info", t().running);
       setPipelineStep("upload");
@@ -941,13 +981,19 @@
 
   function pollJobStatus(jobId, sampleId) {
     if (state.pollTimer) clearInterval(state.pollTimer);
+    const t0 = Date.now();
     const check = async () => {
       try {
+        const elapsed = Math.max(1, Math.round((Date.now() - t0) / 1000));
         const { ok, data: item } = await fetchJson(`${API_BASE}/jobs/${jobId}`);
         if (!ok) throw new Error(item.error || "Failed to fetch job");
-        if (item.status === "QUEUED" || item.status === "PENDING_UPLOAD") setPipelineStep("sqs");
-        else if (item.status === "PROCESSING") setPipelineStep("worker");
-        else if (item.status === "COMPLETED") {
+        if (item.status === "QUEUED" || item.status === "PENDING_UPLOAD") {
+          setPipelineStep("sqs");
+          showResultMessage("info", `${t().running} (${item.status} · ${elapsed}s)`);
+        } else if (item.status === "PROCESSING") {
+          setPipelineStep("worker");
+          showResultMessage("info", `${t().running} (AWS Lambda ONNX · ${elapsed}s)`);
+        } else if (item.status === "COMPLETED") {
           clearInterval(state.pollTimer);
           setPipelineStep("done");
           item.sample_id = item.sample_id || sampleId;
@@ -968,7 +1014,7 @@
       }
     };
     check();
-    state.pollTimer = setInterval(check, 1500);
+    state.pollTimer = setInterval(check, 2500);
   }
 
   // ------------------------------------------------------------------
@@ -1203,5 +1249,4 @@
   applyLanguage();
   loadSamples();
   loadBenchmarkTable();
-  if (!IS_DEMO_MODE) refreshJobs();
 })();
