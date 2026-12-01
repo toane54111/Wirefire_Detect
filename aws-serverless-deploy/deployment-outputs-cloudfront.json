@@ -1,0 +1,81 @@
+{
+  "aws_account_id": "523859314752",
+  "aws_region": "ap-southeast-1",
+  "aws_profile": "fcaj-cf",
+  "alert_email": "tranquangtoandalat@gmail.com",
+  "deployed_at": "2026-12-01",
+  "architecture": "Full Serverless + CloudFront OAC + Optimized ONNX FP32 (stride=240, ORT_ENABLE_ALL, batch_size=4)",
+  "resources": {
+    "ecr_repository": "523859314752.dkr.ecr.ap-southeast-1.amazonaws.com/wildfire-inference-worker:latest",
+    "data_bucket": "wildfire-data-523859314752-apse1",
+    "frontend_bucket": "wildfire-frontend-523859314752-apse1",
+    "dynamodb_table": "WildfireJobs",
+    "sqs_main_queue": "https://sqs.ap-southeast-1.amazonaws.com/523859314752/wildfire-inference-queue",
+    "sqs_dlq": "https://sqs.ap-southeast-1.amazonaws.com/523859314752/wildfire-inference-dlq",
+    "sns_alert_topic_arn": "arn:aws:sns:ap-southeast-1:523859314752:wildfire-alert-topic",
+    "sns_ops_alarm_topic_arn": "arn:aws:sns:ap-southeast-1:523859314752:wildfire-ops-alarm-topic",
+    "iam_api_role": "arn:aws:iam::523859314752:role/WildfireApiLambdaRole",
+    "iam_worker_role": "arn:aws:iam::523859314752:role/WildfireWorkerLambdaRole",
+    "lambda_api": "arn:aws:lambda:ap-southeast-1:523859314752:function:wildfire-api-handler",
+    "lambda_worker": "arn:aws:lambda:ap-southeast-1:523859314752:function:wildfire-inference-worker",
+    "lambda_worker_memory_mb": 3008,
+    "lambda_worker_timeout_sec": 300,
+    "sqs_esm_uuid": "020e9129-83a1-47c2-b840-2489f20b1639",
+    "http_api_id": "hzvklrur5j",
+    "http_api_endpoint": "https://hzvklrur5j.execute-api.ap-southeast-1.amazonaws.com",
+    "cloudfront_oac_id": "EZTH6IQUNMMTJ",
+    "cloudfront_distribution_id": "E25IT5DULEDGWP",
+    "cloudfront_distribution_arn": "arn:aws:cloudfront::523859314752:distribution/E25IT5DULEDGWP",
+    "cloudfront_status": "Deployed",
+    "live_frontend_url": "https://de8jw87y3dcyx.cloudfront.net",
+    "cloudwatch_alarms": [
+      "WildfireInferenceDLQNotEmpty",
+      "WildfireWorkerErrors"
+    ],
+    "cloudwatch_custom_namespace": "WildfirePlatform",
+    "aws_budget": "FCAJ-Wildfire-Monthly-5USD"
+  },
+  "security_verification": {
+    "cloudfront_https_index": 200,
+    "cloudfront_https_config_js": 200,
+    "direct_private_s3_frontend_access": 403,
+    "api_cors_allow_origin": "https://de8jw87y3dcyx.cloudfront.net",
+    "sns_subscriptions_confirmed": true
+  },
+  "verified_live_tests": {
+    "test1_large_fire_EMSR239_cold": {
+      "job_id": "247d21cd-815d-405d-aaf3-cec2880e9c98",
+      "status": "COMPLETED",
+      "inference_ms": 11934.3,
+      "lambda_duration_ms": 15492.6,
+      "lambda_init_ms": 1766.38,
+      "peak_lambda_memory_mb": 1495,
+      "unet_ha": 1187.9,
+      "upernet_ha": 1148.51,
+      "v3_ha": 1113.15,
+      "alert_triggered": true,
+      "alert_sent": true
+    },
+    "test2_non_fire_24mb_presigned_put_EMSR214_warm": {
+      "job_id": "0079cbb0-a082-40fb-8b61-62e44649381d",
+      "status": "COMPLETED",
+      "upload_size_mb": 24.08,
+      "upload_put_sec": 11.32,
+      "inference_ms": 31612.0,
+      "lambda_duration_ms": 32394.05,
+      "peak_lambda_memory_mb": 1627,
+      "unet_ha": 7.34,
+      "upernet_ha": 0.0,
+      "v3_ha": 309.93,
+      "alert_triggered": false,
+      "alert_sent": false
+    },
+    "test3_invalid_3band_validation_error": {
+      "job_id": "4ae263e1-7625-4037-bfa3-0d604a8b82e5",
+      "status": "FAILED",
+      "error_type": "ValidationError",
+      "error_message": "Invalid band count: Sentinel-2 L2A requires 12 bands, got 3 band(s).",
+      "lambda_duration_ms": 200.94
+    }
+  }
+}

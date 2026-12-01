@@ -4,10 +4,10 @@
   "primary_model": "unet",
   "alert_threshold_ha": 10.0,
   "alert_triggered": false,
-  "primary_area_ha": 7.2995,
-  "primary_area_km2": 0.072995,
+  "primary_area_ha": 7.3391,
+  "primary_area_km2": 0.073391,
   "primary_cluster_count": 2,
-  "total_processing_ms": 22718.6,
+  "total_processing_ms": 16204.3,
   "metadata": {
     "width": 1137,
     "height": 1184,
@@ -33,7 +33,7 @@
       "area_formatted": "3.10 km²",
       "cluster_count": 19,
       "largest_cluster_ha": 153.1513,
-      "inference_ms": 36.6,
+      "inference_ms": 25.1,
       "clusters": [
         {
           "n_pixels": 15484,
@@ -342,19 +342,19 @@
       ]
     },
     "unet": {
-      "n_pixels": 738,
-      "area_m2": 72995.14,
-      "area_ha": 7.2995,
-      "area_km2": 0.072995,
-      "area_formatted": "7.30 ha",
+      "n_pixels": 742,
+      "area_m2": 73390.78,
+      "area_ha": 7.3391,
+      "area_km2": 0.073391,
+      "area_formatted": "7.34 ha",
       "cluster_count": 2,
-      "largest_cluster_ha": 4.9554,
-      "inference_ms": 15281.2,
+      "largest_cluster_ha": 4.9949,
+      "inference_ms": 10826.2,
       "clusters": [
         {
-          "n_pixels": 501,
-          "area_m2": 49553.61,
-          "area_ha": 4.9554,
+          "n_pixels": 505,
+          "area_m2": 49949.25,
+          "area_ha": 4.9949,
           "bbox": [
             977,
             826,
@@ -362,8 +362,8 @@
             31
           ],
           "centroid": [
-            990.21,
-            840.12
+            990.24,
+            840.1
           ],
           "id": 1
         },
@@ -386,14 +386,14 @@
       ]
     },
     "upernet": {
-      "n_pixels": 64,
-      "area_m2": 6330.2,
-      "area_ha": 0.633,
-      "area_km2": 0.00633,
-      "area_formatted": "6330 m²",
+      "n_pixels": 0,
+      "area_m2": 0.0,
+      "area_ha": 0.0,
+      "area_km2": 0.0,
+      "area_formatted": "0 m²",
       "cluster_count": 0,
       "largest_cluster_ha": 0.0,
-      "inference_ms": 6588.7,
+      "inference_ms": 4754.4,
       "clusters": []
     }
   }

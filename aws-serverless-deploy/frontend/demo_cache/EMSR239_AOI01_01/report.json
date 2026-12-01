@@ -4,10 +4,10 @@
   "primary_model": "unet",
   "alert_threshold_ha": 10.0,
   "alert_triggered": true,
-  "primary_area_ha": 1187.1531,
-  "primary_area_km2": 11.871531,
+  "primary_area_ha": 1187.8968,
+  "primary_area_km2": 11.878968,
   "primary_cluster_count": 1,
-  "total_processing_ms": 7193.4,
+  "total_processing_ms": 5982.0,
   "metadata": {
     "width": 647,
     "height": 656,
@@ -33,7 +33,7 @@
       "area_formatted": "11.13 km²",
       "cluster_count": 12,
       "largest_cluster_ha": 1061.8875,
-      "inference_ms": 11.3,
+      "inference_ms": 23.5,
       "clusters": [
         {
           "n_pixels": 107091,
@@ -230,19 +230,19 @@
       ]
     },
     "unet": {
-      "n_pixels": 119724,
-      "area_m2": 11871531.49,
-      "area_ha": 1187.1531,
-      "area_km2": 11.871531,
-      "area_formatted": "11.87 km²",
+      "n_pixels": 119799,
+      "area_m2": 11878968.3,
+      "area_ha": 1187.8968,
+      "area_km2": 11.878968,
+      "area_formatted": "11.88 km²",
       "cluster_count": 1,
-      "largest_cluster_ha": 1187.1333,
-      "inference_ms": 4591.5,
+      "largest_cluster_ha": 1187.877,
+      "inference_ms": 3963.9,
       "clusters": [
         {
-          "n_pixels": 119722,
-          "area_m2": 11871333.17,
-          "area_ha": 1187.1333,
+          "n_pixels": 119797,
+          "area_m2": 11878769.98,
+          "area_ha": 1187.877,
           "bbox": [
             60,
             88,
@@ -250,36 +250,36 @@
             447
           ],
           "centroid": [
-            310.55,
-            315.57
+            310.6,
+            315.58
           ],
           "id": 1
         }
       ]
     },
     "upernet": {
-      "n_pixels": 116080,
-      "area_m2": 11510201.59,
-      "area_ha": 1151.0202,
-      "area_km2": 11.510202,
-      "area_formatted": "11.51 km²",
+      "n_pixels": 115827,
+      "area_m2": 11485114.74,
+      "area_ha": 1148.5115,
+      "area_km2": 11.485115,
+      "area_formatted": "11.49 km²",
       "cluster_count": 1,
-      "largest_cluster_ha": 1151.0202,
-      "inference_ms": 2313.3,
+      "largest_cluster_ha": 1148.5115,
+      "inference_ms": 1741.6,
       "clusters": [
         {
-          "n_pixels": 116080,
-          "area_m2": 11510201.59,
-          "area_ha": 1151.0202,
+          "n_pixels": 115827,
+          "area_m2": 11485114.74,
+          "area_ha": 1148.5115,
           "bbox": [
             61,
             95,
-            511,
-            431
+            512,
+            432
           ],
           "centroid": [
-            311.06,
-            315.55
+            312.0,
+            316.44
           ],
           "id": 1
         }

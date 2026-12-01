@@ -33,7 +33,8 @@ MAX_IMAGE_SIZE = 2000
 MIN_PIXELS_CLUSTER = 100
 DEFAULT_PIXEL_AREA_M2 = 100.0
 PATCH_SIZE = 256
-BATCH_SIZE = int(os.environ.get("INFERENCE_BATCH_SIZE", "2"))
+SLIDING_STRIDE = int(os.environ.get("INFERENCE_STRIDE", "240"))
+BATCH_SIZE = int(os.environ.get("INFERENCE_BATCH_SIZE", "4"))
 
 NBR_THRESHOLD = -0.10
 NDWI_THRESHOLD = 0.0
@@ -56,9 +57,9 @@ class ValidationError(ValueError):
 def create_ort_session(model_path: str | Path) -> ort.InferenceSession:
     """Create a CPU-optimized ONNX Runtime session for Sentinel-2 segmentation."""
     opts = ort.SessionOptions()
-    opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_BASIC
+    opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
     opts.enable_cpu_mem_arena = False
-    opts.intra_op_num_threads = int(os.environ.get("ORT_INTRA_THREADS", "3"))
+    opts.intra_op_num_threads = int(os.environ.get("ORT_INTRA_THREADS", "2"))
     opts.inter_op_num_threads = 1
     return ort.InferenceSession(
         str(model_path),
@@ -180,33 +181,40 @@ def chuan_hoa(image: np.ndarray) -> np.ndarray:
     return np.clip(image, 0.0, 1.5) / 1.5
 
 
+def _smart_grid_starts(length: int, patch_size: int, stride: int) -> list[int]:
+    """Compute border-aligned patch coordinates without wasteful multiple-of-256 padding."""
+    if length <= patch_size:
+        return [0]
+    starts = list(range(0, length - patch_size, stride))
+    last = length - patch_size
+    if not starts or starts[-1] != last:
+        starts.append(last)
+    return starts
+
+
 def predict_sliding_onnx(
     ort_session: ort.InferenceSession,
     image_norm: np.ndarray,
     patch_size: int = PATCH_SIZE,
+    stride: int = SLIDING_STRIDE,
     batch_size: int = BATCH_SIZE,
 ) -> np.ndarray:
-    """Run batched 50%-overlap sliding-window inference using ONNX Runtime CPU."""
+    """Run batched border-aligned sliding-window inference using ONNX Runtime CPU."""
     _, h, w = image_norm.shape
-    pad_h = (patch_size - h % patch_size) % patch_size
-    pad_w = (patch_size - w % patch_size) % patch_size
-    if h < patch_size:
-        pad_h = patch_size - h
-    if w < patch_size:
-        pad_w = patch_size - w
-
-    image_padded = np.pad(image_norm, ((0, 0), (0, pad_h), (0, pad_w)), mode="reflect")
+    pad_h = max(0, patch_size - h)
+    pad_w = max(0, patch_size - w)
+    if pad_h or pad_w:
+        image_padded = np.pad(image_norm, ((0, 0), (0, pad_h), (0, pad_w)), mode="reflect")
+    else:
+        image_padded = image_norm
     _, h_pad, w_pad = image_padded.shape
 
     full_mask = np.zeros((h_pad, w_pad), dtype=np.float32)
     count = np.zeros((h_pad, w_pad), dtype=np.float32)
-    stride = patch_size // 2
 
-    coords = [
-        (top, left)
-        for top in range(0, h_pad - patch_size + 1, stride)
-        for left in range(0, w_pad - patch_size + 1, stride)
-    ]
+    tops = _smart_grid_starts(h_pad, patch_size, stride)
+    lefts = _smart_grid_starts(w_pad, patch_size, stride)
+    coords = [(top, left) for top in tops for left in lefts]
 
     input_name = ort_session.get_inputs()[0].name
     for start in range(0, len(coords), batch_size):
