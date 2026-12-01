@@ -1,0 +1,59 @@
+{
+  "aws_account_id": "084767318713",
+  "aws_region": "ap-southeast-1",
+  "aws_profile": "fcaj",
+  "resources": {
+    "ecr_repository": "084767318713.dkr.ecr.ap-southeast-1.amazonaws.com/wildfire-inference-worker:latest",
+    "data_bucket": "wildfire-data-084767318713-apse1",
+    "frontend_bucket": "wildfire-frontend-084767318713-apse1",
+    "dynamodb_table": "WildfireJobs",
+    "sqs_main_queue": "https://sqs.ap-southeast-1.amazonaws.com/084767318713/wildfire-inference-queue",
+    "sqs_dlq": "https://sqs.ap-southeast-1.amazonaws.com/084767318713/wildfire-inference-dlq",
+    "sns_alert_topic_arn": "arn:aws:sns:ap-southeast-1:084767318713:wildfire-alert-topic",
+    "sns_ops_alarm_topic_arn": "arn:aws:sns:ap-southeast-1:084767318713:wildfire-ops-alarm-topic",
+    "iam_api_role": "arn:aws:iam::084767318713:role/WildfireApiLambdaRole",
+    "iam_worker_role": "arn:aws:iam::084767318713:role/WildfireWorkerLambdaRole",
+    "lambda_api": "arn:aws:lambda:ap-southeast-1:084767318713:function:wildfire-api-handler",
+    "lambda_worker": "arn:aws:lambda:ap-southeast-1:084767318713:function:wildfire-inference-worker",
+    "sqs_esm_uuid": "6416e0d1-95f9-436e-832f-0b3270f5befa",
+    "http_api_id": "f81x1rqw47",
+    "http_api_endpoint": "https://f81x1rqw47.execute-api.ap-southeast-1.amazonaws.com",
+    "cloudfront_oac_id": "E26OI8LYSJFR7R",
+    "cloudfront_distribution": "BLOCKED_BY_ACCOUNT_PAYMENT_HISTORY",
+    "amplify_app_id": "d1eijcimuu7q10",
+    "amplify_branch": "main",
+    "live_frontend_url": "https://main.d1eijcimuu7q10.amplifyapp.com",
+    "cloudwatch_alarms": [
+      "WildfireInferenceDLQNotEmpty",
+      "WildfireWorkerErrors"
+    ],
+    "aws_budget": "FCAJ-Wildfire-Monthly-5USD"
+  },
+  "verified_live_tests": {
+    "test1_large_fire_EMSR239": {
+      "job_id": "07cb223f-e0ed-4a98-ab0c-7923307d8e02",
+      "status": "COMPLETED",
+      "unet_ha": 1187.15,
+      "upernet_ha": 1151.02,
+      "v3_ha": 1113.15,
+      "alert_triggered": true,
+      "alert_sent": true,
+      "peak_lambda_memory_mb": 1068
+    },
+    "test2_non_fire_24mb_presigned_put_EMSR214": {
+      "job_id": "7959e74b-c9b7-4195-995b-cc57c95840c8",
+      "status": "COMPLETED",
+      "upload_size_mb": 24.08,
+      "unet_ha": 7.3,
+      "upernet_ha": 0.63,
+      "v3_ha": 309.93,
+      "alert_triggered": false,
+      "alert_sent": false
+    },
+    "test3_invalid_3band_dlq": {
+      "job_id": "b6a811e7-2416-423a-9d4f-4690a6711d31",
+      "status": "FAILED",
+      "error_type": "ValidationError"
+    }
+  }
+}
