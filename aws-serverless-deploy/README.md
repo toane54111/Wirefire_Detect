@@ -1,6 +1,6 @@
-# Serverless Geospatial Wildfire Detection & Automated Early Warning Platform on AWS
+# Serverless Wildfire Mapping and Alerts on AWS
 
-Cloud-native, event-driven wildfire burned-area segmentation and early warning platform built from the Sentinel-2 L2A deep learning project (`D:\Toane\XLAS`). Designed for the **First Cloud AI Journey (FCAJ)** graduation workshop.
+This **First Cloud AI Journey (FCAJ)** workshop maps suspected burn scars in 12-band Sentinel-2 L2A images on AWS. Select a sample or upload a GeoTIFF to see the mapped area in hectares. When the primary estimate reaches the configured threshold (10 ha by default), Amazon SNS sends an alert for review. The application analyzes each submitted image and cannot confirm whether a fire is currently burning.
 
 ---
 
@@ -14,7 +14,7 @@ Cloud-native, event-driven wildfire burned-area segmentation and early warning p
   - `unet`: **U-Net ONNX** (`31.04M` params, Test F1 **90.08%**, Area MAE **217.90 ha** — best overall)
   - `upernet`: **UPerNet ResNet50 ONNX** (`37.31M` params, Test F1 **86.65%**, Recall **93.14%**)
   - `v3`: **Baseline V3** (`NBR < -0.10` + `NDWI > 0.0` water masking, Test F1 **78.95%**)
-- **State, Monitoring & Alerting**: Results and top burn clusters stored in **Amazon DynamoDB** (`WildfireJobs`), PNG overlays stored in `s3://<DATA_BUCKET>/results/`, operational telemetry pushed to **Amazon CloudWatch Custom Metrics** (`WildfirePlatform`), and early warning emails (>= 10 ha) dispatched via **Amazon SNS**.
+- **State, Monitoring & Alerting**: Results and top burn clusters stored in **Amazon DynamoDB** (`WildfireJobs`), PNG overlays stored in `s3://<DATA_BUCKET>/results/`, operational telemetry pushed to **Amazon CloudWatch Custom Metrics** (`WildfirePlatform`), and area threshold alerts (≥ 10 ha by default) dispatched via **Amazon SNS**.
 
 ---
 
